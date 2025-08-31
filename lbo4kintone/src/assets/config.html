@@ -1,0 +1,125 @@
+<form id="plugin-config-form" name="plugin-config-form" onsubmit="return false">
+  <!-- <div class="row">
+    <div class="kintoneplugin-input-outer">
+      <div class="kintoneplugin-label">LBOユーザーID</div>
+      <input class="kintoneplugin-input-text" type="text" name="LBO_USER_ID" />
+    </div>
+  </div> -->
+
+  <div class="row">
+    <div class="kintoneplugin-input-outer">
+      <div class="kintoneplugin-label">Dropbox APIトークン</div>
+      <input
+        class="kintoneplugin-input-text"
+        type="text"
+        name="ATTACHMENT_DROPBOX_APITOKEN"
+      />
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="kintoneplugin-input-outer">
+      <div class="kintoneplugin-label">メッセージAPI エンドポイント</div>
+      <input class="kintoneplugin-input-text" type="text" name="EP_MESSAGE" />
+    </div>
+  </div>
+
+  <hr class="line" />
+
+  <div class="row">
+    <div class="kintoneplugin-input-outer">
+      <div class="kintoneplugin-label">メッセージテンプレートアプリID</div>
+      <input
+        class="kintoneplugin-input-text"
+        type="text"
+        name="APPS_MESSAGE_TEMPLATE"
+      />
+    </div>
+  </div>
+
+  <hr class="line" />
+
+  <div class="row">
+    <div class="kintoneplugin-input-outer">
+      <div class="kintoneplugin-label">メッセージ履歴アプリID</div>
+      <input class="kintoneplugin-input-text" type="text" name="APPS_LOG" />
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="kintoneplugin-input-outer">
+      <div class="kintoneplugin-label">
+        メッセージ履歴アプリ LINEID登録フィールド
+      </div>
+      <input
+        class="kintoneplugin-input-text"
+        type="text"
+        name="APPS_LOG_LINEID_FIELD"
+        placeholder="{フィールドコード}、もしくは、{テーブルフィールドコード.フィールドコード}"
+      />
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="kintoneplugin-input-outer">
+      <div class="kintoneplugin-label">
+        メッセージ履歴アプリ メッセージ登録フィールド
+      </div>
+      <input
+        class="kintoneplugin-input-text"
+        type="text"
+        name="APPS_LOG_MESSAGE_FIELD"
+        placeholder="{フィールドコード}、もしくは、{テーブルフィールドコード.フィールドコード}"
+      />
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="kintoneplugin-input-outer">
+      <div class="kintoneplugin-label">一覧画面での利用</div>
+      <div class="kintoneplugin-input-radio">
+        <span class="kintoneplugin-input-radio-item">
+          <input
+            type="radio"
+            name="LIST_MODE"
+            value="0"
+            id="LIST_MODE-0"
+            checked
+          />
+          <label for="LIST_MODE-0">OFF</label>
+        </span>
+        <span class="kintoneplugin-input-radio-item">
+          <input type="radio" name="LIST_MODE" value="1" id="LIST_MODE-1" />
+          <label for="LIST_MODE-1">ON</label>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="row">
+    <div class="kintoneplugin-input-outer">
+      <div class="kintoneplugin-label">複数ファイル送信の設定</div>
+      <div class="kintoneplugin-input-checkbox">
+        <span class="kintoneplugin-input-checkbox-item">
+          <input type="checkbox" name="ATTACHMENT_MULTIPLE" value="1" id="ATTACHMENT_MULTIPLE">
+          <label for="ATTACHMENT_MULTIPLE">複数ファイル送信を許可する</label>
+        </span>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="row">
+    <button
+      class="kintoneplugin-button-normal kintoneplugin-button-dialog-cancel"
+      id="cancel"
+    >
+      キャンセル
+    </button>
+    <button
+      class="kintoneplugin-button-normal kintoneplugin-button-dialog-ok"
+      id="save"
+    >
+      設定を保存する
+    </button>
+  </div>
+</form>

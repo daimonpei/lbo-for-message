@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>ユーザー情報登録</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <script src="./env.js"></script>
+    <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <h1>ユーザー情報登録</h1>
+  <form id="user-form">
+    <div>
+      <label for="lineId">LINE ID</label>
+      <input type="text" id="lineId" readonly />
+    </div>
+      <div>
+        <label for="displayName">ユーザー名</label>
+        <input type="text" id="displayName" required />
+      </div>
+      <div id="additional-fields"></div>
+      <button type="submit">送信</button>
+    </form>
+  </body>
+</html>

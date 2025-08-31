@@ -1,0 +1,50 @@
+version = 0.1
+[default]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "lbo-webhook"
+s3_bucket = "lbo-webhook-deploy-bucket-1754175081"
+region = "ap-northeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "LineAccessToken=\"bmqS2RNP4My/oKyDAKq9ixMAUyISrElShLKSMlfJk7zkv5FfoDl1IFIkBHiGePZ/qe+Lvpl7mOhct+Q2scAHNdyMjGCTJt+bjfOoyI5vjolqyb0xhrFncuAql2D1wnDZbmoYUdqhYNxY7/qdrcoueQdB04t89/1O/w1cDnyilFU=\" LineChannelSecret=\"b201bb93c0ce6a5242fd12a219000d1b\" KintoneSubDomain=\"lbo-for-takeout.cybozu.com\" KintoneAppIdMessage=\"289\" KintoneAppIdIdInfo=\"289\" KintoneApiTokenMessage=\"XuALelDT6QapvaIB3xeQmyE77xGEQ6IpO5Je7FaY\" KintoneApiTokenIdInfo=\"XuALelDT6QapvaIB3xeQmyE77xGEQ6IpO5Je7FaY\""
+
+[dev]
+[dev.deploy]
+[dev.deploy.parameters]
+stack_name = "lbo-webhook-dev"
+s3_bucket = "lbo-webhook-deploy-bucket-1754175081"
+region = "ap-northeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "LineAccessToken=\"bmqS2RNP4My/oKyDAKq9ixMAUyISrElShLKSMlfJk7zkv5FfoDl1IFIkBHiGePZ/qe+Lvpl7mOhct+Q2scAHNdyMjGCTJt+bjfOoyI5vjolqyb0xhrFncuAql2D1wnDZbmoYUdqhYNxY7/qdrcoueQdB04t89/1O/w1cDnyilFU=\" LineChannelSecret=\"b201bb93c0ce6a5242fd12a219000d1b\" KintoneSubDomain=\"lbo-for-takeout.cybozu.com\" KintoneAppIdMessage=\"296\" KintoneAppIdIdInfo=\"289\" KintoneApiTokenMessage=\"AnebbKfzkk5EmAvPmnPQQ2v7kyAvzkNlHp0tapt5\" KintoneApiTokenIdInfo=\"XuALelDT6QapvaIB3xeQmyE77xGEQ6IpO5Je7FaY\" FieldReplyToken=\"トークン\" FieldCategory=\"カテゴリ\""
+
+[nbb]
+[nbb.deploy]
+[nbb.deploy.parameters]
+stack_name = "lbo-webhook-dev"
+s3_bucket = "lbo-webhook-nbb-deploy-bucket-1754175318"
+region = "ap-northeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "LineAccessToken=\"bmqS2RNP4My/oKyDAKq9ixMAUyISrElShLKSMlfJk7zkv5FfoDl1IFIkBHiGePZ/qe+Lvpl7mOhct+Q2scAHNdyMjGCTJt+bjfOoyI5vjolqyb0xhrFncuAql2D1wnDZbmoYUdqhYNxY7/qdrcoueQdB04t89/1O/w1cDnyilFU=\" LineChannelSecret=\"b201bb93c0ce6a5242fd12a219000d1b\" KintoneSubDomain=\"lbo-for-takeout.cybozu.com\" KintoneAppIdMessage=\"296\" KintoneAppIdIdInfo=\"289\" KintoneApiTokenMessage=\"AnebbKfzkk5EmAvPmnPQQ2v7kyAvzkNlHp0tapt5\" KintoneApiTokenIdInfo=\"XuALelDT6QapvaIB3xeQmyE77xGEQ6IpO5Je7FaY\" FieldReplyToken=\"トークン\" FieldCategory=\"カテゴリ\""
+
+[stage]
+[stage.deploy]
+[stage.deploy.parameters]
+stack_name = "lbo-webhook-stage"
+s3_bucket = "lbo-webhook-deploy-bucket-1754175081"
+region = "ap-northeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "LineAccessToken=\"bmqS2RNP4My/oKyDAKq9ixMAUyISrElShLKSMlfJk7zkv5FfoDl1IFIkBHiGePZ/qe+Lvpl7mOhct+Q2scAHNdyMjGCTJt+bjfOoyI5vjolqyb0xhrFncuAql2D1wnDZbmoYUdqhYNxY7/qdrcoueQdB04t89/1O/w1cDnyilFU=\" LineChannelSecret=\"b201bb93c0ce6a5242fd12a219000d1b\" KintoneSubDomain=\"lbo-for-takeout.cybozu.com\" KintoneAppIdMessage=\"289\" KintoneAppIdIdInfo=\"289\" KintoneApiTokenMessage=\"XuALelDT6QapvaIB3xeQmyE77xGEQ6IpO5Je7FaY\" KintoneApiTokenIdInfo=\"XuALelDT6QapvaIB3xeQmyE77xGEQ6IpO5Je7FaY\""
+
+[prod]
+[prod.deploy]
+[prod.deploy.parameters]
+stack_name = "lbo-webhook-prod"
+s3_bucket = "lbo-webhook-deploy-bucket-1754175081"
+region = "ap-northeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "LineAccessToken=\"bmqS2RNP4My/oKyDAKq9ixMAUyISrElShLKSMlfJk7zkv5FfoDl1IFIkBHiGePZ/qe+Lvpl7mOhct+Q2scAHNdyMjGCTJt+bjfOoyI5vjolqyb0xhrFncuAql2D1wnDZbmoYUdqhYNxY7/qdrcoueQdB04t89/1O/w1cDnyilFU=\" LineChannelSecret=\"b201bb93c0ce6a5242fd12a219000d1b\" KintoneSubDomain=\"lbo-for-takeout.cybozu.com\" KintoneAppIdMessage=\"289\" KintoneAppIdIdInfo=\"289\" KintoneApiTokenMessage=\"XuALelDT6QapvaIB3xeQmyE77xGEQ6IpO5Je7FaY\" KintoneApiTokenIdInfo=\"XuALelDT6QapvaIB3xeQmyE77xGEQ6IpO5Je7FaY\"" 

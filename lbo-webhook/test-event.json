@@ -1,0 +1,16 @@
+{
+  "events": [
+    {
+      "type": "message",
+      "message": {
+        "type": "text",
+        "text": "問合せ"
+      },
+      "replyToken": "test-token-123",
+      "source": {
+        "userId": "test-user-123"
+      },
+      "timestamp": 1234567890
+    }
+  ]
+} 

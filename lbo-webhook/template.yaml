@@ -1,0 +1,168 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: LBO LINE Webhook Handler
+
+Resources:
+  lboWebhook:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Description: 'LBO LINE Webhook Handler'
+      MemorySize: 256
+      Timeout: 30
+      Handler: dist/index.handler
+      Runtime: nodejs18.x
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          LINE_ACCESS_TOKEN: !Ref LineAccessToken
+          LINE_CHANNEL_SECRET: !Ref LineChannelSecret
+          KINTONE_SUB_DOMAIN: !Ref KintoneSubDomain
+          KINTONE_APP_ID_MESSAGE: !Ref KintoneAppIdMessage
+          KINTONE_APP_ID_IDINFO: !Ref KintoneAppIdIdInfo
+          KINTONE_API_TOKEN_MESSAGE: !Ref KintoneApiTokenMessage
+          KINTONE_API_TOKEN_IDINFO: !Ref KintoneApiTokenIdInfo
+          # メッセージアプリのフィールドコード
+          FIELD_LINEID: !Ref FieldLineId
+          FIELD_MESSAGE: !Ref FieldMessage
+          FIELD_MESSAGE_TYPE: !Ref FieldMessageType
+          FIELD_CREATED_TIME: !Ref FieldCreatedTime
+          FIELD_SPECIAL_KEY: !Ref FieldSpecialKey
+          FIELD_SENTIMENT: !Ref FieldSentiment
+          FIELD_REPLY_TOKEN: !Ref FieldReplyToken
+          FIELD_CATEGORY: !Ref FieldCategory
+          # ユーザー情報アプリのフィールドコード
+          FIELD_USER_NAME: !Ref FieldUserName
+          # ユーザー登録フォーム関連
+          USER_REGISTRATION_FORM_BASE_URL: !Ref UserRegistrationFormBaseUrl
+          USER_REGISTRATION_FORM_KEY: !Ref UserRegistrationFormKey
+          USER_REGISTRATION_FORM_FIELD: !Ref UserRegistrationFormField
+          USER_REGISTRATION_FORM_ENABLED: !Ref UserRegistrationFormEnabled
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - comprehend:DetectSentiment
+                - transcribe:StartTranscriptionJob
+                - s3:GetObject
+              Resource: '*'
+      Events:
+        Webhook:
+          Type: Api
+          Properties:
+            Path: /webhook
+            Method: post
+
+Parameters:
+  LineAccessToken:
+    Type: String
+    Description: LINE Channel Access Token
+    NoEcho: true
+  
+  LineChannelSecret:
+    Type: String
+    Description: LINE Channel Secret
+    NoEcho: true
+  
+  KintoneSubDomain:
+    Type: String
+    Description: Kintone Sub Domain
+  
+  KintoneAppIdMessage:
+    Type: String
+    Description: Kintone Message App ID
+  
+  KintoneAppIdIdInfo:
+    Type: String
+    Description: Kintone User Info App ID
+  
+  KintoneApiTokenMessage:
+    Type: String
+    Description: Kintone Message API Token
+    NoEcho: true
+  
+  KintoneApiTokenIdInfo:
+    Type: String
+    Description: Kintone User Info API Token
+    NoEcho: true
+  
+  # メッセージアプリのフィールドコード
+  FieldLineId:
+    Type: String
+    Description: LINE ID Field Code
+    Default: LINEID
+  
+  FieldMessage:
+    Type: String
+    Description: Message Field Code
+    Default: メッセージ
+  
+  FieldMessageType:
+    Type: String
+    Description: Message Type Field Code
+    Default: メッセージタイプ
+  
+  FieldCreatedTime:
+    Type: String
+    Description: Created Time Field Code
+    Default: 作成日時
+  
+  FieldSpecialKey:
+    Type: String
+    Description: Special Key Field Code
+    Default: 特殊キー
+  
+  FieldSentiment:
+    Type: String
+    Description: Sentiment Analysis Field Code
+    Default: 感情分析
+  
+  FieldReplyToken:
+    Type: String
+    Description: Reply Token Field Code
+    Default: トークン
+  
+  FieldCategory:
+    Type: String
+    Description: Category Field Code
+    Default: カテゴリ
+  
+  # ユーザー情報アプリのフィールドコード
+  FieldUserName:
+    Type: String
+    Description: User Name Field Code
+    Default: ユーザー名
+  
+  # ユーザー登録フォーム関連パラメータ
+  UserRegistrationFormBaseUrl:
+    Type: String
+    Description: User Registration Form Base URL
+    Default: https://dev.lboforanything.com/form/lboforanything.php
+  
+  UserRegistrationFormKey:
+    Type: String
+    Description: User Registration Form Key
+    Default: demo2
+  
+  UserRegistrationFormField:
+    Type: String
+    Description: User Registration Form Field Name for LINE ID
+    Default: field_1
+  
+  UserRegistrationFormEnabled:
+    Type: String
+    Description: Enable/Disable User Registration Form
+    Default: 'true'
+    AllowedValues:
+      - 'true'
+      - 'false'
+
+Outputs:
+  WebhookUrl:
+    Description: "URL for LINE Webhook"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/webhook"
+  
+  WebhookFunction:
+    Description: "LBO Webhook Lambda Function ARN"
+    Value: !GetAtt lboWebhook.Arn 

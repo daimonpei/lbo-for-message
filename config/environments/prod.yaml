@@ -1,0 +1,11 @@
+Environment: prod
+Parameters:
+  Environment: prod
+  LineAccessToken: "prod-line-access-token"
+  LineChannelSecret: "prod-line-channel-secret"
+  KintoneSubDomain: "prod-subdomain"
+  KintoneAppIdMessage: "1"
+  KintoneAppIdIdinfo: "2"
+  KintoneApiTokenMessage: "prod-message-api-token"
+  KintoneApiTokenIdinfo: "prod-idinfo-api-token"
+  AwsRegion: "ap-northeast-1" 

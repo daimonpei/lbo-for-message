@@ -1,0 +1,11 @@
+Environment: stage
+Parameters:
+  Environment: stage
+  LineAccessToken: "stage-line-access-token"
+  LineChannelSecret: "stage-line-channel-secret"
+  KintoneSubDomain: "stage-subdomain"
+  KintoneAppIdMessage: "1"
+  KintoneAppIdIdinfo: "2"
+  KintoneApiTokenMessage: "stage-message-api-token"
+  KintoneApiTokenIdinfo: "stage-idinfo-api-token"
+  AwsRegion: "ap-northeast-1" 

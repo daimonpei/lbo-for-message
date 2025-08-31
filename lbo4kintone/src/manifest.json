@@ -1,0 +1,40 @@
+{
+  "manifest_version": 1,
+  "version": 1,
+  "type": "APP",
+  "name": {
+    "en": "LBO for kintone"
+  },
+  "description": {
+    "en": "LBO for kintone"
+  },
+  "icon": "assets/icon.png",
+  "desktop": {
+    "js": [
+      "dist/chunk-vendors.js",
+      "dist/app.js"
+    ],
+    "css": [
+      "dist/app.css"
+    ]
+  },
+  "config": {
+    "html": "assets/config.html",
+    "js": [
+      "config.js"
+    ],
+    "css": [
+      "css/51-modern-default.css",
+      "assets/config.css"
+    ],
+    "required_params": []
+  },
+  "mobile": {
+    "js": [
+      "dist/app.js"
+    ],
+    "css": [
+      "dist/app.css"
+    ]
+  }
+}

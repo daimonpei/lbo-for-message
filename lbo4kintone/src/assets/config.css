@@ -1,0 +1,21 @@
+#plugin-config-form .row {
+  padding: 1em 0;
+}
+#plugin-config-form .row .kintoneplugin-input-text[name='EP_MESSAGE'],
+#plugin-config-form
+  .row
+  .kintoneplugin-input-text[name='ATTACHMENT_DROPBOX_APITOKEN'],
+#plugin-config-form
+  .row
+  .kintoneplugin-input-text[name='APPS_LOG_LINEID_FIELD'],
+#plugin-config-form
+  .row
+  .kintoneplugin-input-text[name='APPS_LOG_MESSAGE_FIELD'] {
+  width: 40em;
+}
+
+hr.line {
+  border: 0;
+  border-top: 1px dotted #ccc;
+  margin: 1em 0;
+}

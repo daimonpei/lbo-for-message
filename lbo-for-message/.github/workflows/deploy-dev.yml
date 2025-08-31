@@ -1,0 +1,98 @@
+name: Deploy to Dev
+
+on:
+  push:
+    branches:
+      - 'feature/*'
+
+env:
+  AWS_REGION: ap-northeast-1
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: dev
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Debug AWS credentials
+        run: |
+          echo "AWS_REGION: $AWS_REGION"
+          echo "AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION"
+          aws sts get-caller-identity
+
+      - name: Deploy lbo-webhook to dev
+        run: |
+          cd lbo-webhook
+          echo "Current directory: $(pwd)"
+          echo "samconfig.toml exists: $(test -f samconfig.toml && echo 'YES' || echo 'NO')"
+          echo "samconfig.toml content:"
+          cat samconfig.toml
+          echo "Running sam deploy..."
+          sam deploy --config-env dev --no-confirm-changeset --no-fail-on-empty-changeset
+        env:
+          LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
+          LINE_CHANNEL_SECRET: ${{ secrets.LINE_CHANNEL_SECRET }}
+          KINTONE_SUB_DOMAIN: ${{ secrets.KINTONE_SUB_DOMAIN }}
+          KINTONE_APP_ID_MESSAGE: ${{ secrets.KINTONE_APP_ID_MESSAGE }}
+          KINTONE_APP_ID_IDINFO: ${{ secrets.KINTONE_APP_ID_IDINFO }}
+          KINTONE_API_TOKEN_MESSAGE: ${{ secrets.KINTONE_API_TOKEN_MESSAGE }}
+          KINTONE_API_TOKEN_IDINFO: ${{ secrets.KINTONE_API_TOKEN_IDINFO }}
+          FIELD_LINEID: ${{ secrets.FIELD_LINEID }}
+          FIELD_MESSAGE: ${{ secrets.FIELD_MESSAGE }}
+          FIELD_MESSAGE_TYPE: ${{ secrets.FIELD_MESSAGE_TYPE }}
+          FIELD_CREATED_TIME: ${{ secrets.FIELD_CREATED_TIME }}
+          FIELD_SPECIAL_KEY: ${{ secrets.FIELD_SPECIAL_KEY }}
+          FIELD_SENTIMENT: ${{ secrets.FIELD_SENTIMENT }}
+          FIELD_REPLY_TOKEN: ${{ secrets.FIELD_REPLY_TOKEN }}
+          FIELD_CATEGORY: ${{ secrets.FIELD_CATEGORY }}
+          FIELD_USER_NAME: ${{ secrets.FIELD_USER_NAME }}
+          USER_REGISTRATION_FORM_BASE_URL: ${{ secrets.USER_REGISTRATION_FORM_BASE_URL }}
+          USER_REGISTRATION_FORM_KEY: ${{ secrets.USER_REGISTRATION_FORM_KEY }}
+          USER_REGISTRATION_FORM_FIELD: ${{ secrets.USER_REGISTRATION_FORM_FIELD }}
+          USER_REGISTRATION_FORM_ENABLED: ${{ secrets.USER_REGISTRATION_FORM_ENABLED }}
+
+      - name: Deploy lbo-kintone-plugin to dev
+        run: |
+          cd lbo-kintone-plugin
+          echo "Deploying lbo-kintone-plugin to dev environment..."
+          sam deploy --config-env dev --no-confirm-changeset --no-fail-on-empty-changeset
+        env:
+          LINE_ACCESS_TOKEN: ${{ secrets.LINE_ACCESS_TOKEN }}
+          LINE_CHANNEL_SECRET: ${{ secrets.LINE_CHANNEL_SECRET }}
+
+      - name: Deploy shared library to dev
+        run: |
+          cd shared
+          echo "Deploying shared library to dev environment..."
+          npm run build
+          # 共有ライブラリのデプロイ処理（必要に応じて実装）
+
+      - name: Deploy lbo-liff to dev
+        run: |
+          echo "window.ADDITIONAL_FIELDS = JSON.parse('${ADDITIONAL_FIELDS}');" > lbo-liff/env.js
+          aws s3 sync lbo-liff s3://${{ secrets.S3_BUCKET_LIFF_DEV }} --delete
+        env:
+          ADDITIONAL_FIELDS: ${{ secrets.LIFF_ADDITIONAL_FIELDS_DEV }}

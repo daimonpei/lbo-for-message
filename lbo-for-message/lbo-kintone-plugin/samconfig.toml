@@ -1,0 +1,40 @@
+version = 0.1
+[default]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "lbo-kintone-plugin"
+s3_bucket = "lbo-kintone-plugin-dev-deploy-bucket-1756646412"
+region = "ap-northeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "LineAccessToken=\"bmqS2RNP4My/oKyDAKq9ixMAUyISrElShLKSMlfJk7zkv5FfoDl1IFIkBHiGePZ/qe+Lvpl7mOhct+Q2scAHNdyMjGCTJt+bjfOoyI5vjolqyb0xhrFncuAql2D1wnDZbmoYUdqhYNxY7/qdrcoueQdB04t89/1O/w1cDnyilFU=\" LineChannelSecret=\"b201bb93c0ce6a5242fd12a219000d1b\""
+
+[dev]
+[dev.deploy]
+[dev.deploy.parameters]
+stack_name = "lbo-kintone-plugin-dev"
+s3_bucket = "lbo-kintone-plugin-dev-deploy-bucket-1756646412"
+region = "ap-northeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "LineAccessToken=\"bmqS2RNP4My/oKyDAKq9ixMAUyISrElShLKSMlfJk7zkv5FfoDl1IFIkBHiGePZ/qe+Lvpl7mOhct+Q2scAHNdyMjGCTJt+bjfOoyI5vjolqyb0xhrFncuAql2D1wnDZbmoYUdqhYNxY7/qdrcoueQdB04t89/1O/w1cDnyilFU=\" LineChannelSecret=\"b201bb93c0ce6a5242fd12a219000d1b\""
+
+[stage]
+[stage.deploy]
+[stage.deploy.parameters]
+stack_name = "lbo-kintone-plugin-stage"
+s3_bucket = "lbo-kintone-plugin-dev-deploy-bucket-1756646412"
+region = "ap-northeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "LineAccessToken=\"bmqS2RNP4My/oKyDAKq9ixMAUyISrElShLKSMlfJk7zkv5FfoDl1IFIkBHiGePZ/qe+Lvpl7mOhct+Q2scAHNdyMjGCTJt+bjfOoyI5vjolqyb0xhrFncuAql2D1wnDZbmoYUdqhYNxY7/qdrcoueQdB04t89/1O/w1cDnyilFU=\" LineChannelSecret=\"b201bb93c0ce6a5242fd12a219000d1b\""
+
+[prod]
+[prod.deploy]
+[prod.deploy.parameters]
+stack_name = "lbo-kintone-plugin-prod"
+s3_bucket = "lbo-kintone-plugin-dev-deploy-bucket-1756646412"
+region = "ap-northeast-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "LineAccessToken=\"bmqS2RNP4My/oKyDAKq9ixMAUyISrElShLKSMlfJk7zkv5FfoDl1IFIkBHiGePZ/qe+Lvpl7mOhct+Q2scAHNdyMjGCTJt+bjfOoyI5vjolqyb0xhrFncuAql2D1wnDZbmoYUdqhYNxY7/qdrcoueQdB04t89/1O/w1cDnyilFU=\" LineChannelSecret=\"b201bb93c0ce6a5242fd12a219000d1b\"" 

@@ -1,0 +1,19 @@
+{
+  "name": "ssd_node",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@line/bot-sdk": "^6.8.4",
+    "aws-sdk": "^2.585.0",
+    "form-data": "^3.0.0",
+    "kintone-nodejs-sdk": "^0.1.2",
+    "moment": "^2.24.0",
+    "moment-timezone": "^0.5.29"
+  }
+}

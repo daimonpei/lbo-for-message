@@ -1,0 +1,51 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: LBO Kintone Plugin Handler
+
+Resources:
+  lboKintonePlugin:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./src
+      Description: 'LBO Kintone Plugin Handler'
+      MemorySize: 128
+      Timeout: 30
+      Handler: index.handler
+      Runtime: nodejs18.x
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          LINE_ACCESS_TOKEN: !Ref LineAccessToken
+          LINE_CHANNEL_SECRET: !Ref LineChannelSecret
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /send-message
+            Method: post
+        ApiOptions:
+          Type: Api
+          Properties:
+            Path: /send-message
+            Method: options
+
+Parameters:
+  LineAccessToken:
+    Type: String
+    Description: LINE Channel Access Token
+    NoEcho: true
+  
+  LineChannelSecret:
+    Type: String
+    Description: LINE Channel Secret
+    NoEcho: true
+
+Outputs:
+  ApiUrl:
+    Description: "URL for Kintone Plugin API"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/send-message"
+  
+  PluginFunction:
+    Description: "LBO Kintone Plugin Lambda Function ARN"
+    Value: !GetAtt lboKintonePlugin.Arn 

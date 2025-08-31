@@ -1,0 +1,11 @@
+Environment: dev
+Parameters:
+  Environment: dev
+  LineAccessToken: "dev-line-access-token"
+  LineChannelSecret: "dev-line-channel-secret"
+  KintoneSubDomain: "dev-subdomain"
+  KintoneAppIdMessage: "1"
+  KintoneAppIdIdinfo: "2"
+  KintoneApiTokenMessage: "dev-message-api-token"
+  KintoneApiTokenIdinfo: "dev-idinfo-api-token"
+  AwsRegion: "ap-northeast-1" 

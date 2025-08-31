@@ -1,0 +1,41 @@
+{
+  "name": "lbo-for-message",
+  "version": "1.0.0",
+  "description": "LBO LINE連携サービス - TypeScript版",
+  "private": true,
+  "workspaces": [
+    "lbo-webhook",
+    "lbo-kintone-plugin",
+    "lbo4kintone",
+    "shared"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "npm run format --workspaces",
+    "clean": "npm run clean --workspaces",
+    "lbo4kintone:upload": "npm run upload --workspace=lbo4kintone",
+    "lbo4kintone:upload:dev": "npm run upload:dev --workspace=lbo4kintone",
+    "lbo4kintone:upload:stage": "npm run upload:stage --workspace=lbo4kintone",
+    "lbo4kintone:upload:prod": "npm run upload:prod --workspace=lbo4kintone",
+    "lbo4kintone:build": "npm run build --workspace=lbo4kintone",
+    "lbo4kintone:serve": "npm run serve --workspace=lbo4kintone"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.13"
+  }
+}
